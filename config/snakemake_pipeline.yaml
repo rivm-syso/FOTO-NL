@@ -3,9 +3,9 @@ queue: bio
 jobs: 21
 run_tag: ""
 pipeline_root: ""
-raw_root: ../zenodo_ready_20260330/raw_script_0_input
-reference_input_root: ../zenodo_ready_20260330/auxiliary_workflow_input
-baseline_clean_csv: ../zenodo_ready_20260330/workflow_outputs/foto_nl_dataset_clean.csv
+raw_root: ../figshare/raw_script_0_input
+reference_input_root: ../figshare/auxiliary_workflow_input
+baseline_clean_csv: ../figshare/workflow_outputs/foto_nl_dataset_clean.csv
 include_script_0_reports: false
 include_raw_branch: true
 include_comparison: false

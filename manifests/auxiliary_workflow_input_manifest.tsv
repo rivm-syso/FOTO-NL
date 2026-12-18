@@ -1,7 +1,18 @@
 path	size_bytes
 AanvlocDrent.xlsx	80591
+HH Hollands Noorderkwartier/hhnk_meetpunt_verrijkt.txt	1060297
+HH Hollands Noorderkwartier/hhnk_parameter_adjustments.csv	3532
+HH Hollands Noorderkwartier/meetpunten_im.csv	346297
+HH Rijnland/hh_rijnland_parameter_lookup.tsv	55336
+HH Rijnland/rijnland_parameter_adjustments.csv	6548
 Rijkswaterstaat data bestand_Maas.xlsx	31329893
 Rijkswaterstaat data bestand_Rijn.xlsx	10929013
-SI_2_table.xlsx	14275
+SI_2_table.xlsx	15817
+Ws Rivierenland/parametercode_converter.csv	11109
+Ws Rivierenland/rivierenland_parameter_adjustments.csv	51068
+Ws Rivierenland/rivierenland_parameter_lookup.tsv	46907
+Ws Rivierenland/rivierenland_parameter_lookup_with_parnr.tsv	110724
+Ws Scheldestromen/scheldestromen_parameter_adjustments.csv	2348
+Ws Scheldestromen/scheldestromen_parameter_lookup.tsv	24570
 adm_landsgrens.csv	3442428
 lokatie info_Drents Overijsselse Delta.xlsx	163535

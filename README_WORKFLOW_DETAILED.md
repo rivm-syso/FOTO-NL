@@ -15,16 +15,11 @@ At a high level, it does four things:
 4. **Stage 3: summary statistics**
    Builds the grouped summary tables and figures used to inspect the final output.
 
-The workflow is designed so that the most important reproducibility boundary is explicit:
-
-- **Script_0 output** is code-generated from the raw board exports.
-- **Stage 1 input** is not a hand-curated workbook bundle; it is the generated script_0 product.
-
-That handoff is the main reason the Zenodo package contains both the raw script_0 sources and the generated script_0 outputs.
+For the paper, start at stage 1 with the standardized tables from [Figshare version 1](https://doi.org/10.6084/m9.figshare.35392696.v1). Follow the [publication instructions](README.md#reproducing-the-published-datasets). Sections 10–12 describe a separate reconstruction from provider exports. Historical reference workbooks used for the standardized tables are outside the archive, so this reconstruction can give different results.
 
 ---
 
-## 2. What Is In GitHub And What Is In Zenodo
+## 2. What Is In GitHub And What Is In Figshare
 
 This project is now intentionally split into a **code package** and a **data package**.
 
@@ -47,39 +42,31 @@ The GitHub-ready folder contains code and lightweight helper files:
 
 The GitHub package does **not** contain the heavy raw workbooks and large generated outputs.
 
-### Zenodo package
+### Figshare dataset
 
-The Zenodo-ready folder contains the heavy data and canonical outputs:
-
-- `raw_script_0_input/` = raw board-specific script_0 source tree
-- `auxiliary_workflow_input/` = auxiliary non-board files used by script_0 and stage 2
-- `workflow_outputs/script_0_output/` = publishable script_0 outputs per board, written as `workflow_outputs/script_0_output/<board_slug>/board_input.csv`
-- `workflow_outputs/foto_nl_dataset_clean.csv`
-- `workflow_outputs/foto_nl_dataset_raw.csv`
-- `workflow_outputs/foto_nl_dataset_clean.rds`
-- `workflow_outputs/foto_nl_dataset_raw.rds`
-- summary output folders
-
-### Practical meaning
-
-For a reproducible rerun:
-
-- use the **GitHub package** as the code base
-- use the **Zenodo package** as the data source
-
-The recommended local layout is:
+[Download FOTO-NL](https://doi.org/10.6084/m9.figshare.35392696) and follow the layout in `MANIFEST.txt`. Figshare offers the files individually. Place the six generated files under `workflow_outputs/` before checking `SHA256SUMS`.
 
 ```text
-some_parent_folder/
-├── github_ready_20260330/
-└── zenodo_ready_20260330/
+parent/
+├── FOTO-NL/
+└── figshare/
+    ├── README.txt
+    ├── MANIFEST.txt
+    ├── SHA256SUMS
+    ├── water_board_data_script_0_input.zip
+    ├── auxiliary_workflow_input.zip
+    └── workflow_outputs/
+        ├── script_0_output.zip
+        ├── foto_nl_dataset_raw.csv
+        ├── foto_nl_dataset_clean.csv
+        ├── rds_outputs.zip
+        ├── summary_statistics.zip
+        └── example_pesticides_delfland.zip
 ```
 
-In that layout:
+Extract `auxiliary_workflow_input.zip` in `../figshare/`. The workflow links the extracted directory into each workspace as `auxiliary_input/`. For a publication run, extract `script_0_output.zip` into the pipeline root as shown in the README. Each board table has the path `script_0_output/<board_slug>/board_input.csv`.
 
-- `RAW_ROOT = ../zenodo_ready_20260330/raw_script_0_input`
-- `REFERENCE_INPUT_ROOT = ../zenodo_ready_20260330/auxiliary_workflow_input`
-- `SKIP_REFERENCE_READ = true`
+For a reconstruction, also extract `water_board_data_script_0_input.zip` in `../figshare/`. This creates `raw_script_0_input/`. Use a separate pipeline root to keep the archived board tables intact.
 
 ---
 
@@ -137,8 +124,8 @@ Raw branch:
 
 Stage 2 applies the Dutch boundary filter and writes:
 
-- clean `foto_nl_dataset_clean.rds` + `foto_nl_dataset_clean.csv`
-- raw `foto_nl_dataset_clean.rds` + `foto_nl_dataset_raw.csv`
+- clean `AllDataNL.rds` + `foto_nl_dataset_clean.csv`
+- raw `AllDataNL.rds` + `foto_nl_dataset_raw.csv`
 
 ### Stage 3
 
@@ -146,10 +133,10 @@ Notebook:
 
 - `script_3_summary_statistics.Rmd`
 
-Stage 3 reads the stage-2 `foto_nl_dataset_clean.rds` and writes:
+Stage 3 reads the stage-2 `AllDataNL.rds` and writes:
 
 - `script_3_summary_statistics.html`
-- `summary_statistics/`
+- `summary_stats/`
 
 In the current standalone packaging, the **summary statistics are intended to be generated from the raw branch**.
 
@@ -476,14 +463,14 @@ This makes the default run closer to a production rebuild than a debugging sessi
 
 ---
 
-## 10. Recommended Local Config For GitHub + Zenodo
+## 10. Local configuration for reconstruction
 
-If the GitHub-ready folder and Zenodo-ready folder sit side by side, a good minimal local config override is:
+If the GitHub-ready folder and Figshare data folder sit side by side, a good minimal local config override is:
 
 ```yaml
 env_name: local
-raw_root: ../zenodo_ready_20260330/raw_script_0_input
-reference_input_root: ../zenodo_ready_20260330/auxiliary_workflow_input
+raw_root: ../figshare/raw_script_0_input
+reference_input_root: ../figshare/auxiliary_workflow_input
 include_script_0_reports: false
 include_raw_branch: true
 include_comparison: false
@@ -500,8 +487,8 @@ snakemake \
   --snakefile Snakefile \
   --cores 4 \
   --config \
-    raw_root=../zenodo_ready_20260330/raw_script_0_input \
-    reference_input_root=../zenodo_ready_20260330/auxiliary_workflow_input \
+    raw_root=../figshare/raw_script_0_input \
+    reference_input_root=../figshare/auxiliary_workflow_input \
     include_script_0_reports=false \
     include_raw_branch=true \
     include_comparison=false \
@@ -512,19 +499,19 @@ The Snakefile now parses boolean overrides correctly, so `false` really means fa
 
 ---
 
-## 11. Local Non-LSF Run: Full Workflow
+## 11. Reconstructing the provider tables and running all stages
 
 ### From a normal repository checkout
 
-If you are in the main repository root and the Zenodo bundle is extracted inside the same project tree:
+If you are in the main repository root and the Figshare bundle is extracted inside the same project tree:
 
 ```bash
 snakemake \
   --snakefile Snakefile \
   --cores 4 \
   --config \
-    raw_root=zenodo_ready_20260330/raw_script_0_input \
-    reference_input_root=zenodo_ready_20260330/auxiliary_workflow_input \
+    raw_root=figshare/raw_script_0_input \
+    reference_input_root=figshare/auxiliary_workflow_input \
     include_script_0_reports=false \
     include_raw_branch=true \
     include_comparison=false \
@@ -533,16 +520,16 @@ snakemake \
 
 ### From the GitHub-ready package
 
-If you run from `github_ready_20260330/` and the Zenodo package is next to it:
+If you run from `FOTO-NL/` and the Figshare package is next to it:
 
 ```bash
-cd github_ready_20260330
+cd FOTO-NL
 snakemake \
   --snakefile Snakefile \
   --cores 4 \
   --config \
-    raw_root=../zenodo_ready_20260330/raw_script_0_input \
-    reference_input_root=../zenodo_ready_20260330/auxiliary_workflow_input \
+    raw_root=../figshare/raw_script_0_input \
+    reference_input_root=../figshare/auxiliary_workflow_input \
     include_script_0_reports=false \
     include_raw_branch=true \
     include_comparison=false \
@@ -571,8 +558,8 @@ If you do not want to use Snakemake, you can still run the stages manually.
 Example, all boards:
 
 ```bash
-RAW_ROOT=../zenodo_ready_20260330/raw_script_0_input \
-REFERENCE_INPUT_ROOT=../zenodo_ready_20260330/auxiliary_workflow_input \
+RAW_ROOT=../figshare/raw_script_0_input \
+REFERENCE_INPUT_ROOT=../figshare/auxiliary_workflow_input \
 SKIP_REFERENCE_READ=true \
 OUTPUT_ROOT=output/manual_script_0 \
 OUTPUT_FORMAT=csv \
@@ -585,8 +572,8 @@ Rscript script_0_raw_input_processing.R
 Example, a single board only:
 
 ```bash
-RAW_ROOT=../zenodo_ready_20260330/raw_script_0_input \
-REFERENCE_INPUT_ROOT=../zenodo_ready_20260330/auxiliary_workflow_input \
+RAW_ROOT=../figshare/raw_script_0_input \
+REFERENCE_INPUT_ROOT=../figshare/auxiliary_workflow_input \
 SKIP_REFERENCE_READ=true \
 OUTPUT_ROOT=output/manual_script_0 \
 ONLY_SOURCES='Rivierenland' \
@@ -633,7 +620,7 @@ Rscript -e "rmarkdown::render('script_2_spatial_analysis_raw.Rmd', quiet = FALSE
 
 ### Stage 3 manual run
 
-Run from the workspace that contains the desired `foto_nl_dataset_clean.rds`:
+Run from the workspace that contains the desired `AllDataNL.rds`:
 
 ```bash
 Rscript -e "rmarkdown::render('script_3_summary_statistics.Rmd', quiet = FALSE)"
@@ -740,7 +727,7 @@ Examples of lookup tables currently used by the code:
 ### Auxiliary non-board files
 
 These come from `REFERENCE_INPUT_ROOT`.
-The Zenodo bundle now packages them under `auxiliary_workflow_input/`.
+The Figshare bundle now packages them under `auxiliary_workflow_input/`.
 
 Examples:
 
@@ -862,8 +849,8 @@ Cause:
 
 Fix:
 
-- point `reference_input_root` to the Zenodo `auxiliary_workflow_input/` directory
-- use the updated workflow files that now symlink `auxiliary_workflow_input` into the workspaces
+- point `reference_input_root` to the Figshare `auxiliary_workflow_input/` directory
+- check the `auxiliary_input` symlink in each workspace
 
 ### 4. Stage 1 cannot find script_0 output
 
@@ -898,33 +885,13 @@ Fix:
 
 ---
 
-## 19. Minimal Reproducible Example
+## 19. Checking a publication run
 
-If you want the simplest reproducible rerun with the current packaging:
+Use the [README instructions](README.md#reproducing-the-published-datasets) to run stages 1–3. The collated table in `workspace_raw/output/foto_nl_dataset_raw.csv` should have 51,523,698 measurements and the curated table in `workspace_clean/output/foto_nl_dataset_clean.csv` should have 35,724,975. Each workspace also contains `AllDataNL.rds`. In the Figshare download the corresponding R objects are bundled in `rds_outputs.zip`.
 
-1. Put `github_ready_20260330/` and `zenodo_ready_20260330/` next to each other.
-2. Create a working R/Python environment with the packages listed above.
-3. Install Pandoc.
-4. From `github_ready_20260330/`, run:
+Compare the monitoring summaries in `workspace_raw/summary_stats/` with `summary_statistics.zip`. To run the Delfland example directly on the published curated CSV, use
 
 ```bash
-snakemake \
-  --snakefile Snakefile \
-  --cores 4 \
-  --config \
-    raw_root=../zenodo_ready_20260330/raw_script_0_input \
-    reference_input_root=../zenodo_ready_20260330/auxiliary_workflow_input \
-    include_script_0_reports=false \
-    include_raw_branch=true \
-    include_comparison=false \
-    include_qa=false
+INPUT_FILE="$PWD/../figshare/workflow_outputs/foto_nl_dataset_clean.csv" \
+OUT_DIR="$PWD/output/delfland" Rscript PesticesDelfland.R
 ```
-
-This will:
-
-- rebuild script_0 from the raw board exports
-- regenerate the stage 1 combined clean dataset
-- regenerate clean and raw stage-2 outputs
-- regenerate stage-3 summary statistics
-
----
