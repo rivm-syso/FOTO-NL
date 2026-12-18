@@ -56,7 +56,7 @@ RUN_TAG = config.get('run_tag') or time.strftime('%Y%m%d_%H%M%S')
 PIPELINE_ROOT = config.get('pipeline_root') or f'output/pipeline_snakemake_{RUN_TAG}'
 RAW_ROOT = config.get('raw_root', 'Chemie data waterschappen')
 REFERENCE_INPUT_ROOT = config.get('reference_input_root', 'auxiliary_workflow_input')
-BASELINE_CLEAN_CSV = config.get('baseline_clean_csv', 'data/zenodo_14652471/FOTO_NL_output_clean.csv')
+BASELINE_CLEAN_CSV = config.get('baseline_clean_csv', '../figshare/workflow_outputs/foto_nl_dataset_clean.csv')
 ENV_NAME = config.get('env_name', 'bart-env')
 QUEUE = config.get('queue', 'bio')
 QA = config.get('qa', {})
@@ -233,7 +233,7 @@ rule script2_clean:
     output:
         html=f'{WORKSPACE_CLEAN}/script_2_spatial_analysis.html',
         all_data_nl=f'{WORKSPACE_CLEAN}/AllDataNL.rds',
-        csv=f'{WORKSPACE_CLEAN}/output/FOTO_NL_output_clean.csv'
+        csv=f'{WORKSPACE_CLEAN}/output/foto_nl_dataset_clean.csv'
     threads: int(config.get('script2_threads', 12))
     resources:
         queue=QUEUE,
@@ -257,7 +257,7 @@ rule script2_raw:
     output:
         html=f'{WORKSPACE_RAW}/script_2_spatial_analysis_raw.html',
         all_data_nl=f'{WORKSPACE_RAW}/AllDataNL.rds',
-        csv=f'{WORKSPACE_RAW}/output/FOTO_NL_output_raw.csv'
+        csv=f'{WORKSPACE_RAW}/output/foto_nl_dataset_raw.csv'
     threads: int(config.get('script2_raw_threads', 12))
     resources:
         queue=QUEUE,
@@ -322,7 +322,7 @@ rule compare_clean:
     input:
         script='helpers/python/compare_clean_outputs.py',
         orig=BASELINE_CLEAN_CSV,
-        new=f'{WORKSPACE_CLEAN}/output/FOTO_NL_output_clean.csv'
+        new=f'{WORKSPACE_CLEAN}/output/foto_nl_dataset_clean.csv'
     output:
         detail=f'{COMPARISON_ROOT}/clean_vs_original_by_board_substance.csv',
         summary=f'{COMPARISON_ROOT}/clean_vs_original_board_summary.csv'

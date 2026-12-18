@@ -35,9 +35,9 @@ library(data.table)
 
 # ------------------------------ 2) Settings ----------------------------------
 default_input_candidates <- c(
-  file.path("zenodo_ready_20260330", "workflow_outputs", "foto_nl_dataset_clean.csv"),
-  file.path("output", "pipeline_targetedfix_20260327_171100", "workspace_clean", "output", "FOTO_NL_output_clean.csv"),
-  file.path("data", "zenodo_14652471", "FOTO_NL_output_clean.csv")
+  file.path("..", "figshare", "workflow_outputs", "foto_nl_dataset_clean.csv"),
+  file.path("..", "figshare", "foto_nl_dataset_clean.csv"),
+  file.path("output", "publication", "workspace_clean", "output", "foto_nl_dataset_clean.csv")
 )
 
 resolve_input_file <- function() {
@@ -55,7 +55,7 @@ resolve_input_file <- function() {
 input_file <- resolve_input_file()
 out_dir <- Sys.getenv(
   "OUT_DIR",
-  unset = file.path("zenodo_ready_20260330", "workflow_outputs", "example_pesticides_delfland")
+  unset = file.path("output", "delfland")
 )
 period_levels <- c(
   "2021-2015", "2014-2009", "2008-2003",

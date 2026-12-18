@@ -43,8 +43,7 @@ detect_latest_script_0_root <- function() {
     file.path('..', 'script_0_output'),
     file.path('output', 'script_0_output'),
     file.path('..', 'output', 'script_0_output'),
-    list.dirs("output", full.names = TRUE, recursive = FALSE),
-    list.dirs("/mnt/scratch_dir/hofmant/biotichs/FOTO_NL_usecase/output", full.names = TRUE, recursive = FALSE)
+    list.dirs("output", full.names = TRUE, recursive = FALSE)
   )
   candidates <- unique(candidates[grepl("^built_input_from_raw", basename(candidates))])
   if (length(candidates) == 0) return(NA_character_)
@@ -96,10 +95,6 @@ resolve_board_csv <- function(filename) {
   board_id <- unname(script_0_board_map[filename])
   if (length(board_id) == 0L || is.na(board_id) || !nzchar(board_id)) return(NA_character_)
   candidates <- c(
-    file.path('..', 'script_0_output'),
-    file.path('output', 'script_0_output'),
-    file.path('..', 'output', 'script_0_output'),
-    file.path(prjdata, "board_input.csv"),
     file.path(prjdata, board_id, "board_input.csv"),
     file.path(prjdata, board_id, paste0(board_id, ".csv"))
   )
@@ -118,8 +113,7 @@ input_file <- function(filename) {
     file.path("R/data", csv_name),
     file.path("auxiliary_input", csv_name),
     file.path("../auxiliary_input", csv_name),
-    file.path("data/zenodo_14652471/input", csv_name),
-    file.path("data/zenodo_14652471/input/data", csv_name)
+    file.path("../figshare/auxiliary_workflow_input", csv_name)
   )
   hit <- search_paths[file.exists(search_paths)]
   if (length(hit) > 0) return(hit[[1]])
@@ -129,8 +123,7 @@ input_file <- function(filename) {
     file.path("R/data", filename),
     file.path("auxiliary_input", filename),
     file.path("../auxiliary_input", filename),
-    file.path("data/zenodo_14652471/input", filename),
-    file.path("data/zenodo_14652471/input/data", filename)
+    file.path("../figshare/auxiliary_workflow_input", filename)
   )
   hit_original <- original_paths[file.exists(original_paths)]
   if (length(hit_original) > 0) return(hit_original[[1]])

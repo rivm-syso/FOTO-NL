@@ -4860,7 +4860,7 @@ run_board_reconstruction <- function(config, ctx) {
 parse_context_args <- function(argv, base_dir = getwd()) {
   args <- parse_args(argv)
   raw_root <- normalizePath(args$`raw-root` %||% Sys.getenv("RAW_ROOT", unset = "") %||% file.path(base_dir, "Chemie data waterschappen"), mustWork = FALSE)
-  reference_input_root <- normalizePath(args$`reference-input-root` %||% Sys.getenv("REFERENCE_INPUT_ROOT", unset = "") %||% file.path(base_dir, "data", "zenodo_14652471", "input"), mustWork = FALSE)
+  reference_input_root <- normalizePath(args$`reference-input-root` %||% Sys.getenv("REFERENCE_INPUT_ROOT", unset = "") %||% file.path(base_dir, "..", "figshare", "auxiliary_workflow_input"), mustWork = FALSE)
   output_root <- normalizePath(args$`output-root` %||% Sys.getenv("OUTPUT_ROOT", unset = "") %||% file.path(base_dir, "output", "built_input_from_raw_per_board"), mustWork = FALSE)
   output_format <- tolower(args$`output-format` %||% Sys.getenv("OUTPUT_FORMAT", unset = "csv"))
   if (!identical(output_format, "csv")) {

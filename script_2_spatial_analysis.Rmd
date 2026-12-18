@@ -69,11 +69,10 @@ Some points are not in NL and are likely to be errors, these are removed from th
 landsgrens_candidates <- c(
   "auxiliary_input/adm_landsgrens.csv",
   "../auxiliary_input/adm_landsgrens.csv",
-  "zenodo_ready_20260330/auxiliary_workflow_input/adm_landsgrens.csv",
+  "../figshare/auxiliary_workflow_input/adm_landsgrens.csv",
   "R/adm_landsgrens.csv",
   "R/data/adm_landsgrens.csv",
-  "data/adm_landsgrens.csv",
-  "data/zenodo_14652471/input/adm_landsgrens.csv"
+  "data/adm_landsgrens.csv"
 )
 landsgrens_file <- landsgrens_candidates[file.exists(landsgrens_candidates)][1]
 
@@ -143,7 +142,7 @@ AllDataNL$Y <- round(AllDataNL$Y, digits = 0)
 
 
 #save
-saveRDS(AllDataNL, "foto_nl_dataset_clean.rds")
+saveRDS(AllDataNL, "AllDataNL.rds")
 if(!dir.exists("output")){dir.create("output")}
 fwrite(AllDataNL, "output/foto_nl_dataset_clean.csv", sep = ";")
 ```
